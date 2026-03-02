@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landfall — Copy & Pitch</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Syne:wght@400;500;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:    #111209;
+    --fog:    #F2EDE3;
+    --sand:   #C9B99A;
+    --earth:  #B85C2A;
+    --horizon:#7A8C6E;
+    --dusk:   #3D4A35;
+    --parch:  #E4DCCA;
+    --serif:  'Cormorant Garamond', serif;
+    --sans:   'Syne', sans-serif;
+    --mono:   'DM Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--fog); color: var(--ink); font-family: var(--sans); overflow-x: hidden; }
+  .cover { background: var(--ink); min-height: 60vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 4rem; position: relative; overflow: hidden; }
+  .cover::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 45%; background: var(--dusk); clip-path: polygon(0 60%, 10% 40%, 22% 55%, 35% 30%, 50% 48%, 65% 25%, 78% 42%, 90% 28%, 100% 45%, 100% 100%, 0 100%); opacity: 0.6; }
+  .cover::after { content: ''; position: absolute; bottom: 42%; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--earth) 40%, var(--sand) 60%, transparent); opacity: 0.5; }
+  .cover-inner { position: relative; z-index: 2; }
+  .cover-tag { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.3em; color: var(--earth); margin-bottom: 1.5rem; animation: up 0.8s ease forwards; opacity: 0; }
+  .cover-h1 { font-family: var(--serif); font-size: clamp(3.5rem, 10vw, 7rem); font-weight: 700; color: var(--fog); line-height: 0.92; letter-spacing: -0.02em; animation: up 1s ease forwards 0.3s; opacity: 0; }
+  .cover-h1 em { color: var(--earth); font-style: italic; }
+  .cover-sub { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.2em; color: var(--sand); margin-top: 1.5rem; animation: up 0.8s ease forwards 0.7s; opacity: 0; }
+  @keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .page { max-width: 980px; margin: 0 auto; padding: 5rem 3rem; }
+  @media (max-width: 600px) { .page { padding: 3rem 1.5rem; } .cover { padding: 2.5rem; } }
+  .sec-label { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.35em; color: var(--earth); text-transform: uppercase; margin-bottom: 2.5rem; display: flex; align-items: center; gap: 1rem; }
+  .sec-label::after { content: ''; flex: 1; height: 1px; background: var(--sand); opacity: 0.3; }
+  .sec-h { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 600; line-height: 1.1; margin-bottom: 1.2rem; }
+  .sec-p { font-family: var(--serif); font-size: 1.1rem; line-height: 1.85; color: #4a4640; font-weight: 300; max-width: 660px; }
+  .divider { height: 1px; background: linear-gradient(90deg, var(--earth), transparent); opacity: 0.2; }
+  .ig-mock-wrap { display: grid; grid-template-columns: 320px 1fr; gap: 3rem; align-items: start; margin-top: 3rem; }
+  @media (max-width: 720px) { .ig-mock-wrap { grid-template-columns: 1fr; } }
+  .ig-phone { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); border: 1px solid rgba(0,0,0,0.08); }
+  .ig-header { background: #fff; padding: 1rem 1.2rem 0.5rem; display: flex; align-items: center; gap: 0.8rem; border-bottom: 1px solid #f0f0f0; }
+  .ig-avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--fog); flex-shrink: 0; border: 2px solid var(--earth); }
+  .ig-handle-wrap { flex: 1; }
+  .ig-handle { font-size: 0.82rem; font-weight: 700; color: #111; font-family: -apple-system, sans-serif; }
+  .ig-name { font-size: 0.7rem; color: #888; font-family: -apple-system, sans-serif; }
+  .ig-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; text-align: center; padding: 0.8rem 1rem; border-bottom: 1px solid #f0f0f0; }
+  .ig-stat-n { font-size: 0.9rem; font-weight: 700; color: #111; font-family: -apple-system, sans-serif; }
+  .ig-stat-l { font-size: 0.65rem; color: #888; font-family: -apple-system, sans-serif; }
+  .ig-bio { padding: 0.8rem 1.2rem 1rem; }
+  .ig-bio-name { font-size: 0.78rem; font-weight: 700; color: #111; font-family: -apple-system, sans-serif; margin-bottom: 0.3rem; }
+  .ig-bio-text { font-size: 0.75rem; line-height: 1.5; color: #222; font-family: -apple-system, sans-serif; white-space: pre-line; }
+  .ig-bio-link { font-size: 0.73rem; color: #3a6bc4; font-family: -apple-system, sans-serif; margin-top: 0.3rem; display: block; font-weight: 500; }
+  .ig-btn-row { display: flex; gap: 0.4rem; padding: 0 1.2rem 1rem; }
+  .ig-btn { flex: 1; background: #efefef; border: none; border-radius: 6px; padding: 0.4rem; font-size: 0.72rem; font-weight: 600; color: #111; font-family: -apple-system, sans-serif; cursor: default; }
+  .ig-btn.primary { background: #111; color: #fff; }
+  .ig-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: #e0e0e0; }
+  .ig-thumb { aspect-ratio: 1; background: var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 0.7rem; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; }
+  .ig-thumb:nth-child(2) { background: var(--dusk); }
+  .ig-thumb:nth-child(3) { background: #2a2a25; }
+  .ig-thumb:nth-child(4) { background: var(--earth); color: rgba(255,255,255,0.4); }
+  .ig-thumb:nth-child(5) { background: var(--horizon); }
+  .ig-thumb:nth-child(6) { background: var(--parch); color: rgba(0,0,0,0.2); }
+  .versions { display: flex; flex-direction: column; gap: 1.5rem; }
+  .ver-card { border: 1px solid rgba(0,0,0,0.08); background: white; overflow: hidden; transition: border-color 0.2s; }
+  .ver-card:hover { border-color: var(--earth); }
+  .ver-card.recommended { border-color: var(--earth); }
+  .ver-head { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 1.2rem; background: var(--fog); border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .ver-title { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.2em; color: var(--ink); text-transform: uppercase; }
+  .ver-badge { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.15em; color: var(--earth); }
+  .ver-body { padding: 1.2rem; font-family: -apple-system, sans-serif; font-size: 0.82rem; line-height: 1.6; color: #222; white-space: pre-line; }
+  .ver-note { padding: 0.7rem 1.2rem; background: rgba(184,92,42,0.05); border-top: 1px solid rgba(184,92,42,0.1); font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.1em; color: var(--earth); }
+  .pitch-bg { background: var(--ink); color: var(--fog); }
+  .pitch-bg .sec-h { color: var(--fog); }
+  .pitch-bg .sec-p { color: var(--sand); }
+  .pitch-bg .sec-label { color: var(--earth); }
+  .pitch-bg .sec-label::after { background: rgba(255,255,255,0.15); }
+  .pitch-versions { display: flex; flex-direction: column; gap: 2rem; margin-top: 3rem; }
+  .pitch-card { border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.03); overflow: hidden; transition: border-color 0.3s; }
+  .pitch-card:hover { border-color: rgba(184,92,42,0.4); }
+  .pitch-card.featured { border-color: var(--earth); }
+  .pitch-head { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.06); flex-wrap: wrap; gap: 0.5rem; }
+  .pitch-title { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.25em; color: var(--sand); text-transform: uppercase; }
+  .pitch-badge { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.15em; color: var(--earth); }
+  .pitch-context { padding: 0.6rem 1.5rem; background: rgba(184,92,42,0.08); border-bottom: 1px solid rgba(184,92,42,0.1); font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.12em; color: var(--earth); }
+  .pitch-text { padding: 1.8rem 1.5rem; font-family: var(--serif); font-size: 1.05rem; line-height: 1.85; color: var(--fog); font-weight: 300; white-space: pre-line; }
+  .pitch-text strong { font-weight: 700; color: var(--earth); }
+  .pitch-breakdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.06); margin-top: 3rem; }
+  @media (max-width: 700px) { .pitch-breakdown { grid-template-columns: 1fr 1fr; } }
+  .pb-cell { background: var(--ink); padding: 1.5rem 1.2rem; border: 1px solid rgba(255,255,255,0.04); }
+  .pb-num { font-family: var(--serif); font-size: 2.5rem; font-weight: 700; color: rgba(184,92,42,0.25); line-height: 1; margin-bottom: 0.5rem; }
+  .pb-title { font-family: var(--sans); font-size: 0.75rem; font-weight: 700; color: var(--fog); margin-bottom: 0.3rem; }
+  .pb-desc { font-family: var(--serif); font-size: 0.85rem; color: var(--sand); line-height: 1.5; font-weight: 300; }
+  .hooks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; }
+  @media (max-width: 640px) { .hooks-grid { grid-template-columns: 1fr; } }
+  .hook-card { background: white; border: 1px solid rgba(0,0,0,0.07); padding: 1.5rem; transition: border-color 0.2s; }
+  .hook-card:hover { border-color: var(--earth); }
+  .hook-context { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.2em; color: var(--earth); text-transform: uppercase; margin-bottom: 0.8rem; }
+  .hook-text { font-family: var(--serif); font-size: 1rem; line-height: 1.7; color: var(--ink); font-style: italic; }
+  .doc-footer { background: var(--ink); padding: 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-logo { font-family: var(--serif); font-size: 1.8rem; font-weight: 700; color: var(--fog); }
+  .footer-logo span { color: var(--earth); }
+  .footer-tag { font-family: var(--serif); font-style: italic; font-size: 0.85rem; color: var(--sand); }
+  .footer-meta { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.12em; color: rgba(255,255,255,0.2); text-align: right; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="cover-inner">
+    <p class="cover-tag">Copy de Perfil &amp; Pitch de Negocio</p>
+    <h1 class="cover-h1">Land<em>fall</em></h1>
+    <p class="cover-sub">@LANDFALLSTUDIO · WHERE BRANDS LAND · JULIO LANDEROS</p>
+  </div>
+</div>
+<div class="page">
+  <p class="sec-label">01 — Copy de Perfil Instagram</p>
+  <h2 class="sec-h">Tu bio en<br>150 caracteres.</h2>
+  <p class="sec-p">La bio de Instagram es el primer pitch. Tiene que decir quién eres, qué haces y para quién — sin desperdiciar ni una palabra.</p>
+  <div class="ig-mock-wrap">
+    <div class="ig-phone">
+      <div class="ig-header">
+        <div class="ig-avatar">Lf</div>
+        <div class="ig-handle-wrap">
+          <p class="ig-handle">landfallstudio</p>
+          <p class="ig-name">Landfall Studio</p>
+        </div>
+      </div>
+      <div class="ig-stats">
+        <div><p class="ig-stat-n">0</p><p class="ig-stat-l">posts</p></div>
+        <div><p class="ig-stat-n">—</p><p class="ig-stat-l">seguidores</p></div>
+        <div><p class="ig-stat-n">—</p><p class="ig-stat-l">seguidos</p></div>
+      </div>
+      <div class="ig-bio">
+        <p class="ig-bio-name">Landfall Studio</p>
+        <p class="ig-bio-text">Diseño de marca para founders que están construyendo algo que vale la pena.
+Identidad · Branding · Producto
+📍 México · trabajo remoto
+↓ Hablemos de tu marca</p>
+        <a class="ig-bio-link">landfallstudio.mx</a>
+      </div>
+      <div class="ig-btn-row">
+        <button class="ig-btn primary">Seguir</button>
+        <button class="ig-btn">Mensaje</button>
+        <button class="ig-btn">▾</button>
+      </div>
+      <div class="ig-grid">
+        <div class="ig-thumb">post</div>
+        <div class="ig-thumb">post</div>
+        <div class="ig-thumb">post</div>
+        <div class="ig-thumb">post</div>
+        <div class="ig-thumb">post</div>
+        <div class="ig-thumb">post</div>
+      </div>
+    </div>
+    <div class="versions">
+      <div class="ver-card recommended">
+        <div class="ver-head"><span class="ver-title">Versión A — Recomendada</span><span class="ver-badge">★ FAVORITA</span></div>
+        <div class="ver-body">Diseño de marca para founders que están construyendo algo que vale la pena.
+Identidad · Branding · Producto
+📍 México · trabajo remoto
+↓ Hablemos de tu marca</div>
+        <div class="ver-note">TONO: directo, empático, orientado al cliente ideal · 118 caracteres</div>
+      </div>
+      <div class="ver-card">
+        <div class="ver-head"><span class="ver-title">Versión B — Conceptual</span><span class="ver-badge">ALTERNATIVA</span></div>
+        <div class="ver-body">Tu idea tiene nombre. Tu marca tiene forma. Tu negocio tiene futuro.
+— Identidad visual · Branding · Producto
+📍 Sinaloa, México 🇲🇽
+↓ Where brands land.</div>
+        <div class="ver-note">TONO: poético, aspiracional · usa el tagline como cierre · 127 caracteres</div>
+      </div>
+      <div class="ver-card">
+        <div class="ver-head"><span class="ver-title">Versión C — Minimalista</span><span class="ver-badge">ALTERNATIVA</span></div>
+        <div class="ver-body">Branding · Identidad · Producto
+Para startups que van en serio.
+🌎 México — remoto
+Where brands land.</div>
+        <div class="ver-note">TONO: ultra limpio, seguro de sí mismo · ideal cuando el feed habla por ti · 96 caracteres</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+<div class="page">
+  <p class="sec-label">02 — Hooks para Primeros Posts</p>
+  <h2 class="sec-h">Las primeras palabras<br>que detienen el scroll.</h2>
+  <p class="sec-p">Para cuando publiques tus primeros contenidos. El hook es la primera línea — decide si alguien sigue leyendo o no.</p>
+  <div class="hooks-grid">
+    <div class="hook-card"><p class="hook-context">POST DE PRESENTACIÓN</p><p class="hook-text">"Cada marca tiene un momento en que deja de ser idea y se convierte en algo real. Eso es lo que hacemos en Landfall."</p></div>
+    <div class="hook-card"><p class="hook-context">POST DE SERVICIO — LOGO</p><p class="hook-text">"Tu logo no es solo una imagen. Es lo primero que tu cliente ve antes de decidir si confía en ti."</p></div>
+    <div class="hook-card"><p class="hook-context">POST DE SERVICIO — BRANDING</p><p class="hook-text">"Una marca sin estrategia es solo decoración. Branding de verdad es saber exactamente qué decir, cómo decirlo y a quién."</p></div>
+    <div class="hook-card"><p class="hook-context">POST DE VALOR — CONSEJO</p><p class="hook-text">"El error más común de los founders: invertir en producto antes de tener claro quiénes son. La marca va primero."</p></div>
+    <div class="hook-card"><p class="hook-context">POST DE CASO / PROCESO</p><p class="hook-text">"Así se ve el proceso de construir una identidad desde cero. De la primera llamada al logo final — sin saltar pasos."</p></div>
+    <div class="hook-card"><p class="hook-context">POST PERSONAL / DETRÁS DE CÁMARA</p><p class="hook-text">"Landfall nació de un apellido, una idea y la convicción de que las marcas chicas merecen identidades grandes."</p></div>
+  </div>
+</div>
+<div class="pitch-bg">
+  <div class="page">
+    <p class="sec-label">03 — Pitch del Negocio</p>
+    <h2 class="sec-h">Cómo presentar<br>Landfall.</h2>
+    <p class="sec-p">Tres versiones del pitch según el contexto. Cada una está calibrada para una situación específica.</p>
+    <div class="pitch-breakdown">
+      <div class="pb-cell"><div class="pb-num">P</div><p class="pb-title">Problema</p><p class="pb-desc">Los founders no saben cómo hacer que su marca se vea a la altura de su idea.</p></div>
+      <div class="pb-cell"><div class="pb-num">S</div><p class="pb-title">Solución</p><p class="pb-desc">Landfall los acompaña desde el nombre hasta la identidad visual completa.</p></div>
+      <div class="pb-cell"><div class="pb-num">D</div><p class="pb-title">Diferenciador</p><p class="pb-desc">No solo diseño — estrategia de marca. Y accesible para negocios en etapa temprana.</p></div>
+      <div class="pb-cell"><div class="pb-num">R</div><p class="pb-title">Resultado</p><p class="pb-desc">Una marca que llega al mercado con identidad sólida desde el día uno.</p></div>
+    </div>
+    <div class="pitch-versions">
+      <div class="pitch-card featured">
+        <div class="pitch-head"><span class="pitch-title">Elevator Pitch — 30 segundos</span><span class="pitch-badge">★ PARA NETWORKING</span></div>
+        <div class="pitch-context">USO: eventos, presentaciones rápidas, cuando alguien pregunta "¿a qué te dedicas?"</div>
+        <div class="pitch-text">Me dedico al branding y diseño de identidad para startups y emprendedores. <strong>Muchos founders tienen una idea brillante pero no saben cómo hacer que su marca se vea a la altura de lo que están construyendo.</strong> En Landfall los acompaño desde el naming hasta el logo y la identidad visual completa — para que cuando lleguen al mercado, su marca ya cuente la historia correcta.</div>
+      </div>
+      <div class="pitch-card">
+        <div class="pitch-head"><span class="pitch-title">Pitch de Propuesta — 2 minutos</span><span class="pitch-badge">PARA CLIENTES</span></div>
+        <div class="pitch-context">USO: primera llamada con un cliente potencial, mensaje de presentación por DM o email</div>
+        <div class="pitch-text">Soy Julio Landeros, fundador de Landfall — un estudio de branding e identidad visual enfocado en startups y negocios en etapa temprana.
+
+<strong>El problema que resolvemos es simple: la mayoría de los emprendedores lanza al mercado con una identidad improvisada</strong> — un logo hecho rápido, colores sin criterio, sin consistencia. Y eso cuesta clientes.
+
+En Landfall hacemos tres cosas: diseñamos la identidad visual completa de tu marca, desarrollamos la estrategia de branding — quién eres, cómo te comunicas, a quién le hablas — y acompañamos el desarrollo y lanzamiento de productos con una marca sólida desde el inicio.
+
+<strong>No trabajamos para todos. Trabajamos para founders que van en serio.</strong> Si estás construyendo algo que vale la pena, hablemos.</div>
+      </div>
+      <div class="pitch-card">
+        <div class="pitch-head"><span class="pitch-title">Pitch Escrito — Bio larga / LinkedIn / Email</span><span class="pitch-badge">PARA PLATAFORMAS</span></div>
+        <div class="pitch-context">USO: LinkedIn, perfil de Behance, propuestas formales, sección "Acerca de" en web</div>
+        <div class="pitch-text">Landfall es un estudio de branding e identidad visual fundado por Julio Landeros en Sinaloa, México.
+
+<strong>Trabajamos con founders y emprendedores que están construyendo algo que vale la pena</strong> — y que necesitan una marca que esté a la altura de su visión desde el día uno.
+
+Nuestro proceso combina estrategia de marca, diseño de identidad visual y desarrollo de producto. No entregamos logos — entregamos sistemas de marca completos que le dan a tu negocio una presencia coherente, memorable y profesional en todos los canales.
+
+<strong>Creemos que las marcas pequeñas merecen identidades grandes.</strong> Por eso hacemos accesible lo que antes era exclusivo de estudios con presupuestos corporativos.
+
+Where brands land.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="divider" style="opacity:0.1;"></div>
+<div class="page">
+  <p class="sec-label">04 — Frases Clave de Marca</p>
+  <h2 class="sec-h">Las frases que<br>definen a Landfall.</h2>
+  <p class="sec-p">Úsalas en posts, propuestas, presentaciones y conversaciones. Son el vocabulario de tu marca.</p>
+  <div class="hooks-grid" style="margin-top:2.5rem;">
+    <div class="hook-card" style="background:var(--ink);border-color:rgba(255,255,255,0.07);"><p class="hook-context" style="color:var(--earth);">TAGLINE PRINCIPAL</p><p class="hook-text" style="color:var(--fog);font-size:1.2rem;">"Where brands land."</p></div>
+    <div class="hook-card" style="background:var(--ink);border-color:rgba(255,255,255,0.07);"><p class="hook-context" style="color:var(--earth);">PROPUESTA DE VALOR</p><p class="hook-text" style="color:var(--fog);">"Las marcas chicas merecen identidades grandes."</p></div>
+    <div class="hook-card"><p class="hook-context">DIFERENCIADOR</p><p class="hook-text">"No entregamos logos. Entregamos sistemas de marca completos."</p></div>
+    <div class="hook-card"><p class="hook-context">AUDIENCIA</p><p class="hook-text">"Para founders que van en serio."</p></div>
+    <div class="hook-card"><p class="hook-context">PROCESO</p><p class="hook-text">"Del concepto al mercado, con identidad sólida desde el día uno."</p></div>
+    <div class="hook-card" style="background:var(--earth);border-color:var(--earth);"><p class="hook-context" style="color:rgba(255,255,255,0.6);">CIERRE / CTA</p><p class="hook-text" style="color:#fff;">"Si estás construyendo algo que vale la pena — hablemos."</p></div>
+  </div>
+</div>
+<div class="doc-footer">
+  <div>
+    <div class="footer-logo">Land<span>fall</span></div>
+    <div class="footer-tag">Where brands land.</div>
+  </div>
+  <div class="footer-meta">COPY DE PERFIL &amp; PITCH DE NEGOCIO<br>JULIO LANDEROS · MARZO 2026<br>V 1.0</div>
+</div>
+</body>
+</html>
